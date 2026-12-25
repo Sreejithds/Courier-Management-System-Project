@@ -33,7 +33,7 @@ Use these demo accounts to try each role (local test data only):
 | Role | Email | Password |
 |------|-------|----------|
 | Admin | admin@gmail.com | admin123 |
-| Branch Manager | kozhikode.manager@gmail.com | 123456 |
+| Branch Manager | kozhikode.manager@gmail.com | 12345 |
 | Delivery Agent | kozhikode.agent2@gmail.com | 12345 |
 
 ## Author
