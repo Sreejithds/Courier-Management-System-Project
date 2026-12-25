@@ -1,0 +1,96 @@
+﻿@{
+    ViewData["Title"] = "Delivery Agent Dashboard";
+}
+
+<style>
+
+    body {
+        background-image: url('/images/logpic.webp');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .overlay {
+        min-height: 100vh;
+        background: rgba(0,0,0,0.6);
+        padding-top: 60px;
+    }
+
+    .dashboard-card {
+        width: 450px;
+        margin: auto;
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+    }
+
+    .dashboard-title {
+        text-align: center;
+        color: #198754;
+        margin-bottom: 25px;
+    }
+
+    .dashboard-link {
+        display: block;
+        text-decoration: none;
+        background: #198754;
+        color: white;
+        padding: 12px;
+        margin-bottom: 12px;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+        .dashboard-link:hover {
+            background: #157347;
+            color: white;
+        }
+
+    .logout {
+        background: #dc3545;
+    }
+
+        .logout:hover {
+            background: #bb2d3b;
+        }
+
+</style>
+
+<div class="overlay">
+
+    <div class="dashboard-card">
+
+        <h2 class="dashboard-title">
+            Delivery Agent Dashboard
+        </h2>
+
+        <a asp-controller="DeliveryAgent"
+           asp-action="TodaysParcels"
+           class="dashboard-link">
+
+            📦 Today's Parcels
+
+        </a>
+
+        <a asp-controller="DeliveryAgent"
+           asp-action="DeliveryHistory"
+           class="dashboard-link">
+
+            🚚 Delivery History
+
+        </a>
+
+        <a asp-controller="Login"
+           asp-action="Logout"
+           class="dashboard-link logout">
+
+            🚪 Logout
+
+        </a>
+
+    </div>
+
+</div>

@@ -1,0 +1,185 @@
+﻿@model List<CourierManagementMvc.Models.Parcel>
+
+<style>
+
+    body {
+        background-image: url('/images/logpic.webp');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .overlay {
+        min-height: 100vh;
+        background: rgba(0,0,0,0.6);
+        padding: 30px;
+    }
+
+    .container-card {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+        text-align: center;
+        color: #0d6efd;
+        margin-bottom: 25px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background: #0d6efd;
+        color: white;
+        padding: 12px;
+    }
+
+    td {
+        padding: 10px;
+        border: 1px solid #ddd;
+        text-align: center;
+    }
+
+    tr:nth-child(even) {
+        background: #f8f9fa;
+    }
+
+    .btn-delivery {
+        background: #fd7e14;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .btn-delivered {
+        background: #198754;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .completed {
+        color: #198754;
+        font-weight: bold;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 15px;
+        background: #6c757d;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+    }
+
+</style>
+
+<div class="overlay">
+
+    <div class="container-card">
+
+        <h2>Today's Parcels</h2>
+
+        <table>
+
+            <tr>
+                <th>Parcel Id</th>
+                <th>Receiver</th>
+                <th>Phone</th>
+                <th>City</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            @foreach (var parcel in Model)
+            {
+                <tr>
+
+                    <td>@parcel.Parcel_Id</td>
+                    <td>@parcel.Receiver_Name</td>
+                    <td>@parcel.Receiver_Phone</td>
+                    <td>@parcel.Receiver_City</td>
+                    <td>@parcel.Status</td>
+
+                    <td>
+
+                        @if (parcel.Status == "picked_up")
+                        {
+                            <form asp-action="UpdateStatus"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="parcelId"
+                                       value="@parcel.Parcel_Id" />
+
+                                <input type="hidden"
+                                       name="status"
+                                       value="out_for_delivery" />
+
+                                <button type="submit"
+                                        class="btn-delivery">
+
+                                    Out For Delivery
+
+                                </button>
+
+                            </form>
+                        }
+
+                        else if (parcel.Status == "out_for_delivery")
+                        {
+                            <form asp-action="UpdateStatus"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="parcelId"
+                                       value="@parcel.Parcel_Id" />
+
+                                <input type="hidden"
+                                       name="status"
+                                       value="delivered" />
+
+                                <button type="submit"
+                                        class="btn-delivered">
+
+                                    Mark Delivered
+
+                                </button>
+
+                            </form>
+                        }
+
+                        else
+                        {
+                            <span class="completed">
+                                Completed ✅
+                            </span>
+                        }
+
+                    </td>
+
+                </tr>
+            }
+
+        </table>
+
+        <a asp-action="DeliveryAgentDashboard"
+           class="back-btn">
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>

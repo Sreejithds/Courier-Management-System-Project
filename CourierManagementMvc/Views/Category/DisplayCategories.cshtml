@@ -1,0 +1,107 @@
+﻿@model List<CourierManagementMvc.Models.Category>
+
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<style>
+
+    body {
+        background-image: url('/images/logpic.webp');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .overlay {
+        min-height: 100vh;
+        background: rgba(0,0,0,0.6);
+        padding: 30px;
+    }
+
+    .container-card {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+        text-align: center;
+        color: #0d6efd;
+        margin-bottom: 25px;
+    }
+
+    .create-btn {
+        display: inline-block;
+        padding: 10px 15px;
+        background: #198754;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+
+        .create-btn:hover {
+            background: #157347;
+            color: white;
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background: #0d6efd;
+        color: white;
+        padding: 12px;
+    }
+
+    td {
+        padding: 10px;
+        border: 1px solid #ddd;
+        text-align: center;
+    }
+
+    tr:nth-child(even) {
+        background: #f8f9fa;
+    }
+
+</style>
+
+<div class="overlay">
+
+    <div class="container-card">
+
+        <h2>Category Management</h2>
+
+        <a asp-action="CreateCategory"
+           class="create-btn">
+
+            + Create Category
+
+        </a>
+
+        <table>
+
+            <tr>
+                <th>Category Id</th>
+                <th>Category Name</th>
+                <th>Price Per Kg</th>
+            </tr>
+
+            @foreach (var category in Model)
+            {
+                <tr>
+                    <td>@category.Category_Id</td>
+                    <td>@category.Name</td>
+                    <td>₹ @category.Price_Kg</td>
+                </tr>
+            }
+
+        </table>
+
+    </div>
+
+</div>

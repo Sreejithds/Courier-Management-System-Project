@@ -1,0 +1,159 @@
+﻿@model CourierManagementMvc.Models.User
+
+<style>
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f4f6f9;
+        margin: 20px;
+    }
+
+    h2 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 25px;
+    }
+
+    form {
+        width: 450px;
+        margin: auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+        form div {
+            margin-bottom: 15px;
+        }
+
+    label {
+        display: block;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 15px;
+        box-sizing: border-box;
+    }
+
+    input[type="checkbox"] {
+        transform: scale(1.2);
+        margin-top: 5px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+    .back-link {
+        display: block;
+        width: 200px;
+        margin: 25px auto;
+        text-align: center;
+        text-decoration: none;
+        background: #6c757d;
+        color: white;
+        padding: 10px;
+        border-radius: 6px;
+        transition: 0.3s;
+    }
+
+        .back-link:hover {
+            background: #545b62;
+        }
+
+    .success-message {
+        width: 450px;
+        margin: 15px auto;
+        background: #d4edda;
+        color: #155724;
+        padding: 12px;
+        border: 1px solid #c3e6cb;
+        border-radius: 6px;
+        text-align: center;
+        font-weight: bold;
+    }
+</style>
+
+<h2>Create User</h2>
+
+<form method="post">
+
+    <div>
+        <label>Name</label>
+        <input asp-for="Name" />
+    </div>
+
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" />
+    </div>
+
+    <div>
+        <label>Password</label>
+        <input asp-for="Password" type="password" />
+    </div>
+
+    <div>
+        <label>Phone</label>
+        <input asp-for="Phone" />
+    </div>
+
+    <div>
+        <label>Branch Id</label>
+        <input asp-for="Branch_Id" />
+    </div>
+
+    <div>
+        <label>Role</label>
+
+        <select asp-for="Role">
+            <option value="">Select Role</option>
+            <option value="BranchManager">Branch Manager</option>
+            <option value="DeliveryAgent">Delivery Agent</option>
+        </select>
+    </div>
+
+    <div>
+        <label>Active</label>
+        <input asp-for="Is_Active" />
+    </div>
+
+    <button type="submit">Save User</button>
+
+</form>
+
+<a asp-controller="Dashboard"
+   asp-action="AdminDashboard"
+   class="back-link">
+    Back to Dashboard
+</a>
+
+@if (TempData["Message"] != null)
+{
+    <div class="success-message">
+        @TempData["Message"]
+    </div>
+}

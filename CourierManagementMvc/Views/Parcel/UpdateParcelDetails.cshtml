@@ -1,0 +1,201 @@
+﻿@model List<CourierManagementMvc.Models.Parcel>
+
+<style>
+
+    body {
+        background-image: url('/images/logpic.webp');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .overlay {
+        min-height: 100vh;
+        background: rgba(0,0,0,0.6);
+        padding: 30px;
+    }
+
+    .parcel-card {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+        text-align: center;
+        color: #0d6efd;
+        margin-bottom: 25px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background: #0d6efd;
+        color: white;
+        padding: 12px;
+    }
+
+    td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: center;
+    }
+
+    tr:nth-child(even) {
+        background: #f8f9fa;
+    }
+
+    input[type=text],
+    input[type=number] {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+
+    .btn-update {
+        background: #198754;
+        color: white;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-right: 5px;
+    }
+
+        .btn-update:hover {
+            background: #157347;
+        }
+
+    .btn-delete {
+        background: #dc3545;
+        color: white;
+        padding: 8px 12px;
+        text-decoration: none;
+        border-radius: 6px;
+    }
+
+        .btn-delete:hover {
+            background: #bb2d3b;
+        }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 15px;
+        background: #6c757d;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+    }
+
+</style>
+
+<div class="overlay">
+
+    <div class="parcel-card">
+
+        <h2>Update Parcel Details</h2>
+
+        <table>
+
+            <tr>
+                <th>Parcel Id</th>
+                <th>Receiver Name</th>
+                <th>Phone</th>
+                <th>City</th>
+                <th>Weight (Kg)</th>
+                <th>Actions</th>
+            </tr>
+
+            @foreach (var parcel in Model)
+            {
+                <tr>
+
+                    <form asp-action="EditParcel"
+                          method="post">
+
+                        <td>
+
+                            <input type="hidden"
+                                   name="Parcel_Id"
+                                   value="@parcel.Parcel_Id" />
+
+                            @parcel.Parcel_Id
+
+                        </td>
+
+                        <td>
+
+                            <input type="text"
+                                   name="Receiver_Name"
+                                   value="@parcel.Receiver_Name" />
+
+                        </td>
+
+                        <td>
+
+                            <input type="text"
+                                   name="Receiver_Phone"
+                                   value="@parcel.Receiver_Phone" />
+
+                        </td>
+
+                        <td>
+
+                            <input type="text"
+                                   name="Receiver_City"
+                                   value="@parcel.Receiver_City" />
+
+                        </td>
+
+                        <td>
+
+                            <input type="number"
+                                   step="0.01"
+                                   name="Weight_Kg"
+                                   value="@parcel.Weight_Kg" />
+
+                        </td>
+
+                        <td>
+
+                            <button type="submit"
+                                    class="btn-update">
+
+                                Update
+
+                            </button>
+
+                            <a asp-action="DeleteParcel"
+                               asp-route-id="@parcel.Parcel_Id"
+                               class="btn-delete">
+
+                                Delete
+
+                            </a>
+
+                        </td>
+
+                    </form>
+
+                </tr>
+            }
+
+        </table>
+
+        <a asp-controller="BranchManager"
+           asp-action="BranchManagerDashboard"
+           class="back-btn">
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>

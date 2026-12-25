@@ -1,0 +1,154 @@
+﻿@model List<CourierManagementMvc.Models.Category>
+
+@{
+    ViewData["Title"] = "Manage Categories";
+}
+
+<style>
+
+    body {
+        background-image: url('/images/logpic.webp');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .overlay {
+        min-height: 100vh;
+        background: rgba(0,0,0,0.6);
+        padding: 30px;
+    }
+
+    .container-card {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+        text-align: center;
+        color: #0d6efd;
+        margin-bottom: 25px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background: #0d6efd;
+        color: white;
+        padding: 12px;
+    }
+
+    td {
+        padding: 10px;
+        border: 1px solid #ddd;
+        text-align: center;
+    }
+
+    input[type=text],
+    input[type=number] {
+        width: 100%;
+        padding: 6px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    .btn-update {
+        background: #198754;
+        color: white;
+        border: none;
+        padding: 7px 12px;
+        border-radius: 5px;
+    }
+
+    .btn-delete {
+        background: #dc3545;
+        color: white;
+        text-decoration: none;
+        padding: 7px 12px;
+        border-radius: 5px;
+    }
+
+</style>
+
+<div class="overlay">
+
+    <div class="container-card">
+
+        <h2>Manage Categories</h2>
+
+        <table>
+
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Price Per Kg</th>
+                <th>Actions</th>
+            </tr>
+
+            @foreach (var category in Model)
+            {
+                <tr>
+
+                    <form asp-action="EditCategory"
+                          method="post">
+
+                        <td>
+
+                            <input type="hidden"
+                                   name="Category_Id"
+                                   value="@category.Category_Id" />
+
+                            @category.Category_Id
+
+                        </td>
+
+                        <td>
+
+                            <input type="text"
+                                   name="Name"
+                                   value="@category.Name" />
+
+                        </td>
+
+                        <td>
+
+                            <input type="number"
+                                   name="Price_Kg"
+                                   value="@category.Price_Kg" />
+
+                        </td>
+
+                        <td>
+
+                            <button type="submit"
+                                    class="btn-update">
+
+                                Update
+
+                            </button>
+
+                            <a asp-action="DeleteCategory"
+                               asp-route-id="@category.Category_Id"
+                               class="btn-delete">
+
+                                Delete
+
+                            </a>
+
+                        </td>
+
+                    </form>
+
+                </tr>
+            }
+
+        </table>
+
+    </div>
+
+</div>

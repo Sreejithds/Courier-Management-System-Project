@@ -1,0 +1,174 @@
+﻿```cshtml
+@model List<CourierManagementMvc.Models.Epod>
+
+@{
+    ViewData["Title"] = "Delivery Proofs";
+}
+
+<style>
+
+    body {
+        background: #f4f7fc;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .page-container {
+        padding: 30px;
+    }
+
+    .header-card {
+        background: linear-gradient(135deg,#0d6efd,#0a58ca);
+        color: white;
+        padding: 25px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,.15);
+    }
+
+        .header-card h2 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .header-card p {
+            margin-top: 8px;
+            opacity: .9;
+        }
+
+    .table-card {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,.08);
+    }
+
+    .table {
+        margin-bottom: 0;
+    }
+
+        .table thead {
+            background: #0d6efd;
+            color: white;
+        }
+
+            .table thead th {
+                border: none;
+                padding: 15px;
+            }
+
+        .table tbody td {
+            padding: 15px;
+            vertical-align: middle;
+        }
+
+        .table tbody tr:hover {
+            background: #f8fbff;
+            transition: .3s;
+        }
+
+    .parcel-badge {
+        background: #e7f1ff;
+        color: #0d6efd;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+
+    .proof-btn {
+        text-decoration: none;
+        background: #198754;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 8px;
+        transition: .3s;
+        display: inline-block;
+    }
+
+        .proof-btn:hover {
+            background: #157347;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .count-box {
+        margin-bottom: 20px;
+        background: white;
+        padding: 15px 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,.08);
+        display: inline-block;
+        font-weight: 600;
+        color: #0d6efd;
+    }
+
+</style>
+
+<div class="page-container">
+
+    <div class="header-card">
+        <h2>📦 Electronic Proof of Delivery (EPOD)</h2>
+        <p>
+            View all uploaded delivery proofs and parcel confirmations.
+        </p>
+    </div>
+
+    <div class="count-box">
+        Total Delivery Proofs: @Model.Count
+    </div>
+
+    <div class="table-card">
+
+        <table class="table table-hover">
+
+            <thead>
+                <tr>
+                    <th>Parcel ID</th>
+                    <th>Uploaded By</th>
+                    <th>Uploaded Date</th>
+                    <th>Proof File</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var proof in Model)
+                {
+                    <tr>
+
+                        <td>
+                            <span class="parcel-badge">
+                                #@proof.Parcel_Id
+                            </span>
+                        </td>
+
+                        <td>
+                            👤 @proof.Uploaded_By
+                        </td>
+
+                        <td>
+                            📅 @proof.Uploaded_At.ToString("dd MMM yyyy hh:mm tt")
+                        </td>
+
+                        <td>
+
+                            <a href="~/proofs/@proof.Proof_File"
+                               target="_blank"
+                               class="proof-btn">
+
+                                📄 View Proof
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+

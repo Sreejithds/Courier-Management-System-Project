@@ -1,0 +1,209 @@
+﻿@model CourierManagementMvc.Models.Parcel
+
+<style>
+
+    body {
+        background-image: url('/images/logpic.webp');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .overlay {
+        min-height: 100vh;
+        background: rgba(0,0,0,0.6);
+        padding: 30px;
+    }
+
+    .search-card {
+        max-width: 900px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+        text-align: center;
+        color: #0d6efd;
+        margin-bottom: 25px;
+    }
+
+    .search-form {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+        .search-form input {
+            width: 250px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+    .search-btn {
+        background: #0d6efd;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+        .search-btn:hover {
+            background: #0b5ed7;
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    th {
+        width: 30%;
+        background: #0d6efd;
+        color: white;
+        padding: 12px;
+        text-align: left;
+    }
+
+    td {
+        padding: 12px;
+        border: 1px solid #ddd;
+    }
+
+    .status-booked {
+        color: #fd7e14;
+        font-weight: bold;
+    }
+
+    .status-picked {
+        color: #0dcaf0;
+        font-weight: bold;
+    }
+
+    .status-out {
+        color: #6f42c1;
+        font-weight: bold;
+    }
+
+    .status-delivered {
+        color: #198754;
+        font-weight: bold;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 15px;
+        background: #6c757d;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+    }
+
+</style>
+
+<div class="overlay">
+
+    <div class="search-card">
+
+        <h2>Search Parcel</h2>
+
+        <form method="post" class="search-form">
+
+            <input type="number"
+                   name="parcelId"
+                   placeholder="Enter Parcel ID"
+                   required />
+
+            <button type="submit"
+                    class="search-btn">
+
+                Search
+
+            </button>
+
+        </form>
+
+        @if (Model != null)
+        {
+            <table>
+
+                <tr>
+                    <th>Parcel Id</th>
+                    <td>@Model.Parcel_Id</td>
+                </tr>
+
+                <tr>
+                    <th>Sender</th>
+                    <td>@Model.Sender_Name</td>
+                </tr>
+
+                <tr>
+                    <th>Receiver</th>
+                    <td>@Model.Receiver_Name</td>
+                </tr>
+
+                <tr>
+                    <th>Receiver City</th>
+                    <td>@Model.Receiver_City</td>
+                </tr>
+
+                <tr>
+                    <th>Weight</th>
+                    <td>@Model.Weight_Kg Kg</td>
+                </tr>
+
+                <tr>
+                    <th>Amount</th>
+                    <td>₹@Model.Total_Amount</td>
+                </tr>
+
+                <tr>
+                    <th>Status</th>
+                    <td>
+
+                        @if (Model.Status == "booked")
+                        {
+                            <span class="status-booked">Booked</span>
+                        }
+                        else if (Model.Status == "picked_up")
+                        {
+                            <span class="status-picked">Picked Up</span>
+                        }
+                        else if (Model.Status == "out_for_delivery")
+                        {
+                            <span class="status-out">Out For Delivery</span>
+                        }
+                        else if (Model.Status == "delivered")
+                        {
+                            <span class="status-delivered">Delivered</span>
+                        }
+                        else
+                        {
+                            @Model.Status
+                        }
+
+                    </td>
+                </tr>
+
+            </table>
+        }
+
+        <a asp-controller="Dashboard"
+           asp-action="AdminDashboard"
+           class="back-btn">
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>

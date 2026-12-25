@@ -1,0 +1,157 @@
+﻿@model List<CourierManagementMvc.Models.Parcel>
+
+@{
+    var proofs =
+        ViewBag.Proofs as List<CourierManagementMvc.Models.Epod>;
+}
+
+<style>
+
+    body {
+        background-image: url('/images/logpic.webp');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .overlay {
+        min-height: 100vh;
+        background: rgba(0,0,0,0.6);
+        padding: 30px;
+    }
+
+    .container-card {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+        text-align: center;
+        color: #0d6efd;
+        margin-bottom: 25px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background: #0d6efd;
+        color: white;
+        padding: 12px;
+    }
+
+    td {
+        padding: 10px;
+        border: 1px solid #ddd;
+        text-align: center;
+    }
+
+    tr:nth-child(even) {
+        background: #f8f9fa;
+    }
+
+    .upload-link {
+        color: #0d6efd;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .proof-link {
+        color: #198754;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 15px;
+        background: #6c757d;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+    }
+
+</style>
+
+<div class="overlay">
+
+    <div class="container-card">
+
+        <h2>Delivery History</h2>
+
+        <table>
+
+            <tr>
+                <th>Parcel Id</th>
+                <th>Receiver</th>
+                <th>Phone</th>
+                <th>City</th>
+                <th>Status</th>
+                <th>Proof</th>
+            </tr>
+
+            @foreach (var parcel in Model)
+            {
+                <tr>
+
+                    <td>@parcel.Parcel_Id</td>
+
+                    <td>@parcel.Receiver_Name</td>
+
+                    <td>@parcel.Receiver_Phone</td>
+
+                    <td>@parcel.Receiver_City</td>
+
+                    <td>@parcel.Status</td>
+
+                    <td>
+
+                        @{
+                            var proof =
+                                proofs?.FirstOrDefault(
+                                    x => x.Parcel_Id == parcel.Parcel_Id);
+                        }
+
+                        @if (proof == null)
+                        {
+                            <a asp-action="UploadProof"
+                               asp-route-parcelId="@parcel.Parcel_Id"
+                               class="upload-link">
+
+                                Upload Proof
+
+                            </a>
+                        }
+                        else
+                        {
+                            <a href="/proofs/@proof.Proof_File"
+                               target="_blank"
+                               class="proof-link">
+
+                                View Proof ✅
+
+                            </a>
+                        }
+
+                    </td>
+
+                </tr>
+            }
+
+        </table>
+
+        <a asp-action="DeliveryAgentDashboard"
+           class="back-btn">
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>

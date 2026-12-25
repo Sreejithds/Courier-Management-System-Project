@@ -1,0 +1,188 @@
+﻿@model List<CourierManagementMvc.Models.User>
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: #f4f6f9;
+        margin: 20px;
+    }
+
+    .page-container {
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .page-title {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 25px;
+    }
+
+    .table-card {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background: #2c3e50;
+        color: white;
+        padding: 14px;
+        text-align: center;
+    }
+
+    td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+        background: #f8f9fa;
+    }
+
+    input[type=text],
+    input[type=email],
+    input[type=number] {
+        width: 95%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        outline: none;
+    }
+
+        input[type=text]:focus,
+        input[type=email]:focus,
+        input[type=number]:focus {
+            border-color: #3498db;
+        }
+
+    .btn-update {
+        background: #28a745;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-right: 5px;
+    }
+
+        .btn-update:hover {
+            background: #218838;
+        }
+
+    .btn-delete {
+        background: #dc3545;
+        color: white;
+        text-decoration: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        display: inline-block;
+    }
+
+        .btn-delete:hover {
+            background: #c82333;
+        }
+
+    .status-active {
+        color: green;
+        font-weight: bold;
+    }
+
+    .status-inactive {
+        color: red;
+        font-weight: bold;
+    }
+</style>
+
+<h2>Managers List</h2>
+
+<table border="1">
+
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Branch</th>
+        <th>Active</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var user in Model)
+    {
+        <tr>
+
+            <form asp-action="EditUser"
+                  method="post">
+
+            <td>
+                @user.Id
+
+                <input type="hidden"
+                       name="Id"
+                       value="@user.Id" />
+
+                <input type="hidden"
+                       name="Role"
+                       value="@user.Role" />
+            </td>
+
+            <td>
+                <input type="text"
+                       name="Name"
+                       value="@user.Name" />
+            </td>
+
+            <td>
+                <input type="email"
+                       name="Email"
+                       value="@user.Email" />
+            </td>
+
+            <td>
+                <input type="text"
+                       name="Phone"
+                       value="@user.Phone" />
+            </td>
+
+            <td>
+                <input type="number"
+                       name="Branch_Id"
+                       value="@user.Branch_Id" />
+            </td>
+
+            <td>
+                <input type="checkbox"
+                       name="Is_Active"
+                       value="true"
+                       @(user.Is_Active ? "checked" : "") />
+            </td>
+
+            <td>
+
+                <button type="submit">
+                    Update
+                </button>
+
+                <a asp-action="DeleteUser"
+                   asp-route-id="@user.Id"
+                   asp-route-role="@user.Role">
+                    Delete
+                </a>
+
+            </td>
+
+            </form>
+
+        </tr>
+    }
+
+</table>

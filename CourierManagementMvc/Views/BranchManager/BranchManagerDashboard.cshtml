@@ -1,0 +1,104 @@
+﻿@{
+    ViewData["Title"] = "Branch Manager Dashboard";
+}
+
+<style>
+
+    body {
+        background-image: url('/images/logpic.webp');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .overlay {
+        min-height: 100vh;
+        background: rgba(0,0,0,0.6);
+        padding-top: 50px;
+    }
+
+    .dashboard-card {
+        width: 500px;
+        margin: auto;
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+    }
+
+    .dashboard-title {
+        text-align: center;
+        color: #0d6efd;
+        margin-bottom: 25px;
+    }
+
+    .dashboard-link {
+        display: block;
+        text-decoration: none;
+        background: #0d6efd;
+        color: white;
+        padding: 12px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+        .dashboard-link:hover {
+            background: #0b5ed7;
+            color: white;
+        }
+
+    .logout {
+        background: #dc3545;
+    }
+
+        .logout:hover {
+            background: #bb2d3b;
+        }
+
+</style>
+
+<div class="overlay">
+
+    <div class="dashboard-card">
+
+        <h2 class="dashboard-title">
+            Branch Manager Dashboard
+        </h2>
+
+        <a href="/Parcel/ViewBranchParcels"
+           class="dashboard-link">
+            📦 View Branch Parcels
+        </a>
+
+        <a href="/Parcel/AssignAgent"
+           class="dashboard-link">
+            🚚 Assign Delivery Agent
+        </a>
+
+        <a href="/Parcel/UpdateParcelDetails"
+           class="dashboard-link">
+            ✏️ Update Parcel Details
+        </a>
+
+        <a href="/Parcel/MarkPickup"
+           class="dashboard-link">
+            📍 Mark Pickup
+        </a>
+
+        <a asp-controller="BranchManager"
+           asp-action="ViewProofs"
+           class="dashboard-link">
+            📸 Delivery Proofs
+        </a>
+
+        <a asp-controller="Login"
+           asp-action="Logout"
+           class="dashboard-link logout">
+            🚪 Logout
+        </a>
+
+    </div>
+
+</div>

@@ -1,0 +1,192 @@
+﻿
+
+
+@model CourierManagementMvc.Models.Parcel
+
+<style>
+
+    body {
+        background-image: url('/images/logpic.webp');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .overlay {
+        min-height: 100vh;
+        background: rgba(0,0,0,0.6);
+        padding: 30px;
+    }
+
+    .form-card {
+        max-width: 850px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+        text-align: center;
+        color: #0d6efd;
+        margin-bottom: 25px;
+    }
+
+    h4 {
+        color: #198754;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 8px;
+        margin-top: 20px;
+    }
+
+    label {
+        font-weight: bold;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    .btn-save {
+        width: 100%;
+        padding: 12px;
+        background: #198754;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        margin-top: 20px;
+        cursor: pointer;
+    }
+
+    .btn-save:hover {
+        background: #157347;
+    }
+
+    .back-btn {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        padding: 10px;
+        background: #6c757d;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+    }
+
+    .success-message {
+        background: #d1e7dd;
+        color: #0f5132;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+</style>
+
+<div class="overlay">
+
+```
+<div class="form-card">
+
+    <h2>Create Parcel</h2>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="success-message">
+            @TempData["Message"]
+        </div>
+    }
+
+    <form method="post">
+
+        <h4>Sender Details</h4>
+
+        <label>Sender Name</label>
+        <input asp-for="Sender_Name" />
+
+        <br /><br />
+
+        <label>Sender Phone</label>
+        <input asp-for="Sender_Phone" />
+
+        <br /><br />
+
+        <label>Sender Address</label>
+        <textarea asp-for="Sender_Address"></textarea>
+
+        <h4>Receiver Details</h4>
+
+        <label>Receiver Name</label>
+        <input asp-for="Receiver_Name" />
+
+        <br /><br />
+
+        <label>Receiver Phone</label>
+        <input asp-for="Receiver_Phone" />
+
+        <br /><br />
+
+        <label>Receiver Address</label>
+        <textarea asp-for="Receiver_Address"></textarea>
+
+        <br /><br />
+
+        <label>Receiver City</label>
+        <input asp-for="Receiver_City" />
+
+        <h4>Parcel Details</h4>
+
+        <label>Branch Id</label>
+        <input asp-for="Branch_Id" />
+
+        <br /><br />
+
+        <label>Category Id</label>
+        <input asp-for="Category_Id" />
+
+        <br /><br />
+
+        <label>Weight (Kg)</label>
+        <input asp-for="Weight_Kg" />
+
+        <br /><br />
+
+        <label>Total Amount</label>
+        <input asp-for="Total_Amount" />
+
+        <br /><br />
+
+        <label>Description</label>
+        <textarea asp-for="Description"></textarea>
+
+        <button type="submit" class="btn-save">
+            Create Parcel
+        </button>
+
+    </form>
+
+    <a asp-controller="Dashboard"
+       asp-action="AdminDashboard"
+       class="back-btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+
+</div>
